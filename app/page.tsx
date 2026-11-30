@@ -131,7 +131,16 @@ export default function Home() {
         <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end"><h2 className="text-4xl font-medium tracking-[-.06em] md:text-6xl">Selected digital<br/><span className="text-[#c5f467]">experiences.</span></h2><p className="max-w-xs text-sm leading-7 text-white/45">A selection of live platforms and digital experiences, designed and developed with a focus on clarity, usability and detail.</p></div>
         <div className="grid gap-5 md:grid-cols-2">{projects.map((project) => <article key={project.number} className="project-card overflow-hidden rounded-2xl border border-white/10 bg-[#101214]">
           <a href={project.url} target="_blank" rel="noreferrer" className="group relative block aspect-[1.35] overflow-hidden bg-[#080d10]">
-            <iframe title={project.title + " website preview"} src={project.url} loading="lazy" tabIndex={-1} className="pointer-events-none absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0" />
+            {project.title === "Prime CFD" ? (
+              <img
+                src="https://image.thum.io/get/width/1200/crop/900/noanimate/https://primecfd.org"
+                alt="Live screenshot preview of the Prime CFD website"
+                loading="lazy"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+              />
+            ) : (
+              <iframe title={project.title + " website preview"} src={project.url} loading="lazy" tabIndex={-1} className="pointer-events-none absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0" />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10 transition group-hover:from-black/45" />
             <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] text-white/80 backdrop-blur">{project.label}</span>
             <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/40 text-white transition group-hover:bg-[#c5f467] group-hover:text-black"><ArrowUpRight size={15}/></span>
