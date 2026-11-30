@@ -131,16 +131,13 @@ export default function Home() {
         <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end"><h2 className="text-4xl font-medium tracking-[-.06em] md:text-6xl">Selected digital<br/><span className="text-[#c5f467]">experiences.</span></h2><p className="max-w-xs text-sm leading-7 text-white/45">A selection of live platforms and digital experiences, designed and developed with a focus on clarity, usability and detail.</p></div>
         <div className="grid gap-5 md:grid-cols-2">{projects.map((project) => <article key={project.number} className="project-card overflow-hidden rounded-2xl border border-white/10 bg-[#101214]">
           <a href={project.url} target="_blank" rel="noreferrer" className="group relative block aspect-[1.35] overflow-hidden bg-[#080d10]">
-            {project.title === "Prime CFD" ? (
-              <img
-                src="https://image.thum.io/get/width/1200/crop/900/noanimate/https://primecfd.org"
-                alt="Live screenshot preview of the Prime CFD website"
-                loading="lazy"
-                className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
-              />
-            ) : (
-              <iframe title={project.title + " website preview"} src={project.url} loading="lazy" tabIndex={-1} className="pointer-events-none absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0" />
-            )}
+            <img
+              src={project.title === "PF Nexus" ? "/projects/pf-nexus.webp" : project.title === "PF Nexus Waitlist" ? "/projects/pf-nexus-waitlist.webp" : project.title === "PF MarketMind" ? "/projects/pf-marketmind.webp" : "/projects/prime-cfd.webp"}
+              alt={project.title + " website screenshot preview"}
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10 transition group-hover:from-black/45" />
             <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-black/40 px-3 py-1.5 text-[10px] text-white/80 backdrop-blur">{project.label}</span>
             <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-black/40 text-white transition group-hover:bg-[#c5f467] group-hover:text-black"><ArrowUpRight size={15}/></span>
@@ -169,11 +166,11 @@ export default function Home() {
               <button type="submit" disabled={formStatus === "sending"} className="inline-flex items-center gap-3 rounded-full bg-[#c5f467] px-6 py-4 text-sm font-semibold text-[#10120b] transition hover:bg-[#d5ff7a] disabled:cursor-not-allowed disabled:opacity-60">{formStatus === "sending" ? "Sending…" : "Send message"} <ArrowUpRight size={16}/></button>
               <p role="status" aria-live="polite" className={`text-xs ${formStatus === "success" ? "text-[#c5f467]" : formStatus === "error" ? "text-red-300" : "text-white/45"}`}>{formMessage}</p>
             </div>
-            <p className="text-[11px] leading-5 text-white/30">Please don’t include sensitive personal information.</p>
+            <p className="text-[11px] leading-5 text-white/30">Please don’t include sensitive personal information. By sending this form, you acknowledge our <a href="/privacy" className="text-[#c5f467] hover:underline">Privacy Policy</a>.</p>
           </form>
         </section>
 
-        <div className="mt-20 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[10px] tracking-[.16em] text-white/35 md:flex-row"><span>© {new Date().getFullYear()} CHUCKLES CFD. ALL RIGHTS RESERVED.</span><span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span></div>
+        <div className="mt-20 flex flex-col justify-between gap-5 border-t border-white/10 pt-6 text-[10px] tracking-[.16em] text-white/35 md:flex-row md:items-center"><span>© {new Date().getFullYear()} CHUCKLES CFD. ALL RIGHTS RESERVED.</span><div className="flex flex-wrap gap-5"><a href="/privacy" className="transition hover:text-[#c5f467]">PRIVACY POLICY</a><a href="/terms" className="transition hover:text-[#c5f467]">TERMS OF SERVICE</a><span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span></div></div>
       </footer>
     </main>
   );
