@@ -132,7 +132,7 @@ export default function Home() {
         <div className="grid gap-5 md:grid-cols-2">{projects.map((project) => <article key={project.number} className="project-card overflow-hidden rounded-2xl border border-white/10 bg-[#101214]">
           <a href={project.url} target="_blank" rel="noreferrer" className="group relative block aspect-[1.35] overflow-hidden bg-[#080d10]">
             <img
-              src={project.title === "PF Nexus" ? "/projects/pf-nexus.webp" : project.title === "PF Nexus Waitlist" ? "/projects/pf-nexus-waitlist.webp" : project.title === "PF MarketMind" ? "/projects/pf-marketmind.webp" : "/projects/prime-cfd.webp"}
+              src={project.title === "PF Nexus" ? "https://image.thum.io/get/width/1200/crop/900/wait/5/noanimate/https://pfnexus.lovable.app" : project.title === "PF Nexus Waitlist" ? "https://image.thum.io/get/width/1200/crop/900/wait/5/noanimate/https://pfnexuswaitlist.lovable.app" : project.title === "PF MarketMind" ? "https://image.thum.io/get/width/1200/crop/900/wait/5/noanimate/https://pfmarketmind.lovable.app" : "https://image.thum.io/get/width/1200/crop/900/wait/5/noanimate/https://primecfd.org"}
               alt={project.title + " website screenshot preview"}
               loading="lazy"
               decoding="async"
