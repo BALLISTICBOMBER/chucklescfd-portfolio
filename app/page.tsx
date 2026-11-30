@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Asterisk, Code2, Layers3, MousePointer2 } from "lucide-react";
 
 const services = [
@@ -17,6 +20,49 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 export default function Home() {
+  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [formMessage, setFormMessage] = useState("");
+
+  async function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey) {
+      setFormStatus("error");
+      setFormMessage("The contact form is being configured. Please email hello@primecfd.org for now.");
+      return;
+    }
+
+    setFormStatus("sending");
+    setFormMessage("Sending your message…");
+
+    const formData = new FormData(form);
+    formData.append("access_key", accessKey);
+    formData.append("from_name", "CHUCKLES CFD Website");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setFormStatus("success");
+        setFormMessage("Thanks for reaching out. Your message has been sent successfully.");
+        form.reset();
+      } else {
+        setFormStatus("error");
+        setFormMessage(result.message || "Your message could not be sent. Please try again.");
+      }
+    } catch {
+      setFormStatus("error");
+      setFormMessage("Something went wrong. Please try again or email hello@primecfd.org.");
+    }
+  }
+
   return (
     <main className="overflow-hidden">
       <header className="relative z-10 border-b border-white/10">
@@ -91,6 +137,24 @@ export default function Home() {
 
       <footer id="contact" className="container py-20">
         <div className="grid gap-12 md:grid-cols-[1fr_auto]"><div><SectionLabel>04 / GET IN TOUCH</SectionLabel><h2 className="max-w-2xl text-4xl font-medium tracking-[-.06em] md:text-6xl">Have a project in mind?</h2><p className="mt-5 max-w-md text-sm leading-7 text-white/45">I’m open to collaborations, freelance projects and interesting ideas. Tell me what you’re thinking.</p><a href="mailto:hello@primecfd.org" className="mt-8 inline-flex items-center gap-3 border-b border-[#c5f467] pb-2 text-lg transition hover:text-[#c5f467]">hello@primecfd.org <ArrowUpRight size={17}/></a></div><div className="flex gap-8 text-sm text-white/55"><a href="https://github.com/BALLISTICBOMBER" target="_blank" rel="noreferrer" className="h-fit hover:text-[#c5f467]">GitHub <ArrowUpRight className="inline" size={13}/></a><a href="#work" className="h-fit hover:text-[#c5f467]">Projects <ArrowUpRight className="inline" size={13}/></a></div></div>
+        <section className="mt-16 grid gap-8 border-t border-white/10 pt-12 md:grid-cols-[.7fr_1.3fr]">
+          <div><p className="eyebrow mb-4 flex items-center gap-3"><span className="h-px w-7 bg-[#c5f467]" />SEND A MESSAGE</p><h3 className="text-3xl font-medium tracking-[-.05em]">Let’s hear<br/>from you.</h3><p className="mt-4 max-w-xs text-sm leading-7 text-white/45">Prefer not to open your email app? Send your enquiry directly through this form.</p></div>
+          <form onSubmit={handleContactSubmit} className="grid gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="grid gap-2 text-xs text-white/60">Your name<input name="name" type="text" autoComplete="name" required maxLength={100} placeholder="Your name" className="w-full rounded-xl border border-white/15 bg-white/[.03] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#c5f467]" /></label>
+              <label className="grid gap-2 text-xs text-white/60">Email address<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" className="w-full rounded-xl border border-white/15 bg-white/[.03] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#c5f467]" /></label>
+            </div>
+            <label className="grid gap-2 text-xs text-white/60">Subject<input name="subject" type="text" required maxLength={150} placeholder="What would you like to discuss?" className="w-full rounded-xl border border-white/15 bg-white/[.03] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#c5f467]" /></label>
+            <label className="grid gap-2 text-xs text-white/60">Message<textarea name="message" required minLength={10} maxLength={5000} rows={5} placeholder="Tell me a little about your project or enquiry…" className="w-full resize-y rounded-xl border border-white/15 bg-white/[.03] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#c5f467]" /></label>
+            <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+            <div className="flex flex-wrap items-center gap-4">
+              <button type="submit" disabled={formStatus === "sending"} className="inline-flex items-center gap-3 rounded-full bg-[#c5f467] px-6 py-4 text-sm font-semibold text-[#10120b] transition hover:bg-[#d5ff7a] disabled:cursor-not-allowed disabled:opacity-60">{formStatus === "sending" ? "Sending…" : "Send message"} <ArrowUpRight size={16}/></button>
+              <p role="status" aria-live="polite" className={`text-xs ${formStatus === "success" ? "text-[#c5f467]" : formStatus === "error" ? "text-red-300" : "text-white/45"}`}>{formMessage}</p>
+            </div>
+            <p className="text-[11px] leading-5 text-white/30">Messages are processed by Web3Forms and delivered to my inbox. Please don’t include sensitive personal information.</p>
+          </form>
+        </section>
+
         <div className="mt-20 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-[10px] tracking-[.16em] text-white/35 md:flex-row"><span>© {new Date().getFullYear()} CHUCKLES CFD. ALL RIGHTS RESERVED.</span><span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span></div>
       </footer>
     </main>
