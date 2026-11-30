@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --background: #08090b;
+  --foreground: #f3f1ed;
+  --muted: #9b9a96;
+  --line: rgba(255,255,255,.12);
+  --accent: #c5f467;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+::selection { background: var(--accent); color: #10120b; }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+.muted { color: var(--muted); }
+.eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.grid-bg {
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+.outline-text { color: transparent; -webkit-text-stroke: 1px rgba(243,241,237,.55); }
+.project-card { transition: transform .35s ease, border-color .35s ease; }
+.project-card:hover { transform: translateY(-5px); border-color: rgba(197,244,103,.55); }
+.project-art { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.project-card:hover .project-art { transform: scale(1.035); }
