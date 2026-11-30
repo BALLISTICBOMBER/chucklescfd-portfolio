@@ -182,7 +182,7 @@ export default function Home() {
           </form>
         </section>
 
-        <div className="mt-20 flex flex-col justify-between gap-5 border-t border-white/10 pt-6 text-[10px] tracking-[.16em] text-white/35 md:flex-row md:items-center"><span>© {new Date().getFullYear()} CHUCKLES CFD. ALL RIGHTS RESERVED.</span><div className="flex flex-wrap gap-5"><a href="/privacy" className="transition hover:text-[#c5f467]">PRIVACY POLICY</a><a href="/terms" className="transition hover:text-[#c5f467]">TERMS OF SERVICE</a><span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span></div></div>
+        <div className="mt-20 flex flex-col justify-between gap-5 border-t border-white/10 pt-6 text-[10px] tracking-[.16em] text-white/35 md:flex-row md:items-center"><span>© {new Date().getFullYear()} CHUCKLES CFD. ALL RIGHTS RESERVED.</span><div className="flex flex-wrap gap-5"><a href="/privacy" className="transition hover:text-[#c5f467]">PRIVACY POLICY</a><a href="/terms" className="transition hover:text-[#c5f467]">TERMS OF SERVICE</a></div></div>
       </footer>
     </main>
   );
