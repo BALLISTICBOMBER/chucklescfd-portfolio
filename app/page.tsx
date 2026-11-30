@@ -151,7 +151,7 @@ export default function Home() {
               <button type="submit" disabled={formStatus === "sending"} className="inline-flex items-center gap-3 rounded-full bg-[#c5f467] px-6 py-4 text-sm font-semibold text-[#10120b] transition hover:bg-[#d5ff7a] disabled:cursor-not-allowed disabled:opacity-60">{formStatus === "sending" ? "Sending…" : "Send message"} <ArrowUpRight size={16}/></button>
               <p role="status" aria-live="polite" className={`text-xs ${formStatus === "success" ? "text-[#c5f467]" : formStatus === "error" ? "text-red-300" : "text-white/45"}`}>{formMessage}</p>
             </div>
-            <p className="text-[11px] leading-5 text-white/30">Messages are processed by Web3Forms and delivered to my inbox. Please don’t include sensitive personal information.</p>
+            <p className="text-[11px] leading-5 text-white/30">Please don’t include sensitive personal information.</p>
           </form>
         </section>
 
