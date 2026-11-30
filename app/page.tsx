@@ -1,15 +1,15 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Asterisk, Code2, Layers3, MousePointer2, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Asterisk, Code2, Layers3, MousePointer2 } from "lucide-react";
 
 const services = [
   { number: "01", title: "Website design", description: "Distinctive, thoughtful interfaces that make your brand feel clear, confident and memorable.", icon: MousePointer2 },
   { number: "02", title: "Creative development", description: "Responsive, polished websites built with modern tools and attention to every detail.", icon: Code2 },
-  { number: "03", title: "Vibe coding", description: "From rough idea to working product. I use AI-assisted workflows to move quickly without losing the craft.", icon: Sparkles },
+  { number: "03", title: "Interactive development", description: "Engaging web experiences with thoughtful interactions, smooth motion and practical functionality.", icon: Layers3 },
 ];
 
 const projects = [
   { number: "01", type: "WEB DESIGN / CONCEPT", title: "Digital presence", description: "A bold brand-led landing page concept focused on clarity and conversion.", label: "Concept study", art: "from-[#26332a] via-[#101a16] to-[#090d0b]", mark: "FORM / FUNCTION" },
   { number: "02", type: "CREATIVE DEVELOPMENT / CONCEPT", title: "Product experience", description: "A clean product interface exploring hierarchy, interaction and visual rhythm.", label: "Concept study", art: "from-[#303044] via-[#171725] to-[#0b0b12]", mark: "MAKE IT MATTER" },
-  { number: "03", type: "VIBE CODING / CONCEPT", title: "The next idea", description: "An experimental digital experience built around a simple idea and a fast workflow.", label: "Concept study", art: "from-[#3a3021] via-[#21190f] to-[#0d0b08]", mark: "IDEAS IN MOTION" },
+  { number: "03", type: "INTERACTIVE DEVELOPMENT / CONCEPT", title: "Interactive experience", description: "A focused web experience combining clear storytelling, purposeful motion and intuitive interactions.", label: "Concept study", art: "from-[#3a3021] via-[#21190f] to-[#0d0b08]", mark: "IDEAS IN MOTION" },
 ];
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -37,7 +37,7 @@ export default function Home() {
           <div>
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.03] px-3 py-2 text-[11px] text-white/65"><span className="h-2 w-2 rounded-full bg-[#c5f467] shadow-[0_0_12px_#c5f467]" /> INDEPENDENT CREATIVE DEVELOPER</div>
             <h1 className="max-w-4xl text-[clamp(3.8rem,9vw,7.8rem)] font-semibold leading-[.88] tracking-[-.085em]">Ideas into <span className="outline-text">digital</span> reality<span className="text-[#c5f467]">.</span></h1>
-            <p className="mt-9 max-w-lg text-base leading-8 text-white/55">I’m Chuckles — a website designer and vibe coder creating digital experiences that look sharp, feel intuitive and get ideas moving.</p>
+            <p className="mt-9 max-w-lg text-base leading-8 text-white/55">I’m Chuckles — a website designer and creative developer creating digital experiences that look sharp, feel intuitive and get ideas moving.</p>
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <a href="#work" className="inline-flex items-center gap-3 rounded-full bg-[#c5f467] px-6 py-4 text-sm font-semibold text-[#10120b] transition hover:bg-[#d5ff7a]">Explore my work <ArrowUpRight size={16} /></a>
               <a href="#about" className="inline-flex items-center gap-2 text-sm text-white/65 transition hover:text-white">More about me <ArrowDownRight size={16} /></a>
@@ -68,7 +68,7 @@ export default function Home() {
 
       <section id="about" className="container grid gap-12 py-28 md:grid-cols-[.7fr_1.3fr] md:py-36">
         <div><SectionLabel>01 / A LITTLE ABOUT ME</SectionLabel><p className="text-sm text-white/40">Curiosity first.<br/>Good work always.</p></div>
-        <div><h2 className="max-w-3xl text-3xl font-medium leading-[1.25] tracking-[-.05em] md:text-5xl">I bring ideas to life through <span className="text-[#c5f467]">design, code and creative problem-solving.</span></h2><p className="mt-8 max-w-2xl text-sm leading-8 text-white/50">I enjoy the space where creativity meets technology. Whether it’s shaping a brand’s online presence or turning a fresh idea into a working website, my focus is on making the digital experience feel effortless and intentional.</p><div className="mt-10 flex flex-wrap gap-2">{["Web design","Next.js","React","UI / UX","AI-assisted development","Responsive design"].map((tag) => <span key={tag} className="rounded-full border border-white/15 px-4 py-2 text-xs text-white/65">{tag}</span>)}</div></div>
+        <div><h2 className="max-w-3xl text-3xl font-medium leading-[1.25] tracking-[-.05em] md:text-5xl">I bring ideas to life through <span className="text-[#c5f467]">design, code and creative problem-solving.</span></h2><p className="mt-8 max-w-2xl text-sm leading-8 text-white/50">I enjoy the space where creativity meets technology. Whether it’s shaping a brand’s online presence or turning a fresh idea into a working website, my focus is on making the digital experience feel effortless and intentional.</p><div className="mt-10 flex flex-wrap gap-2">{["Web design","Next.js","React","UI / UX","TypeScript","Responsive design"].map((tag) => <span key={tag} className="rounded-full border border-white/15 px-4 py-2 text-xs text-white/65">{tag}</span>)}</div></div>
       </section>
 
       <section id="services" className="border-y border-white/10 bg-[#0d0f10] py-28 md:py-32">
